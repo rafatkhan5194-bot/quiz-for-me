@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do You Like Them? Quiz</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin: 20px; }
+        .question { margin: 20px 0; }
+        button { padding: 10px 20px; margin: 10px; }
+        #result { margin-top: 20px; font-size: 18px; }
+        #pickup { font-style: italic; color: #d63384; }
+    </style>
+</head>
+<body>
+    <h1>Do You Like Them? Quiz</h1>
+    <p>Answer these 10 questions honestly to see if you like that special someone. At the end, get a pickup line!</p>
+    
+    <div id="quiz">
+        <div class="question" id="q1">
+            <p>1. Do you think about them often?</p>
+            <button onclick="answer(1, 'yes')">Yes</button>
+            <button onclick="answer(1, 'no')">No</button>
+        </div>
+        <div class="question" id="q2" style="display:none;">
+            <p>2. Do you feel nervous or excited when you're around them?</p>
+            <button onclick="answer(2, 'yes')">Yes</button>
+            <button onclick="answer(2, 'no')">No</button>
+        </div>
+        <div class="question" id="q3" style="display:none;">
+            <p>3. Do you smile or laugh more when talking to them?</p>
+            <button onclick="answer(3, 'yes')">Yes</button>
+            <button onclick="answer(3, 'no')">No</button>
+        </div>
+        <div class="question" id="q4" style="display:none;">
+            <p>4. Do you find excuses to spend time with them?</p>
+            <button onclick="answer(4, 'yes')">Yes</button>
+            <button onclick="answer(4, 'no')">No</button>
+        </div>
+        <div class="question" id="q5" style="display:none;">
+            <p>5. Do you get jealous when they talk to others?</p>
+            <button onclick="answer(5, 'yes')">Yes</button>
+            <button onclick="answer(5, 'no')">No</button>
+        </div>
+        <div class="question" id="q6" style="display:none;">
+            <p>6. Do you remember small details about them?</p>
+            <button onclick="answer(6, 'yes')">Yes</button>
+            <button onclick="answer(6, 'no')">No</button>
+        </div>
+        <div class="question" id="q7" style="display:none;">
+            <p>7. Do you daydream about being with them?</p>
+            <button onclick="answer(7, 'yes')">Yes</button>
+            <button onclick="answer(7, 'no')">No</button>
+        </div>
+        <div class="question" id="q8" style="display:none;">
+            <p>8. Do you feel butterflies in your stomach around them?</p>
+            <button onclick="answer(8, 'yes')">Yes</button>
+            <button onclick="answer(8, 'no')">No</button>
+        </div>
+        <div class="question" id="q9" style="display:none;">
+            <p>9. Do you compliment them or try to impress them?</p>
+            <button onclick="answer(9, 'yes')">Yes</button>
+            <button onclick="answer(9, 'no')">No</button>
+        </div>
+        <div class="question" id="q10" style="display:none;">
+            <p>10. Do you miss them when they're not around?</p>
+            <button onclick="answer(10, 'yes')">Yes</button>
+            <button onclick="answer(10, 'no')">No</button>
+        </div>
+    </div>
+    
+    <div id="result" style="display:none;">
+        <p id="score"></p>
+        <p id="pickup"></p>
+    </div>
+    
+    <script>
+        let score = 0;
+        let currentQuestion = 1;
+        
+        function answer(q, ans) {
+            if (ans === 'yes') score++;
+            document.getElementById('q' + q).style.display = 'none';
+            currentQuestion++;
+            if (currentQuestion <= 10) {
+                document.getElementById('q' + currentQuestion).style.display = 'block';
+            } else {
+                showResult();
+            }
+        }
+        
+        function showResult() {
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('score').textContent = `You answered yes to ${score} out of 10 questions.`;
+            
+            let pickupLine;
+            if (score >= 7) {
+                pickupLine = "Looks like you really like them! Try this: 'Are you a magician? Because whenever I look at you, everyone else disappears.'";
+            } else if (score >= 4) {
+                pickupLine = "There's some spark! Go for it: 'Do you have a name, or can I call you mine?'";
+            } else {
+                pickupLine = "Maybe just friends for now. But hey: 'Are you a parking ticket? Because you've got 'fine' written all over you.' (Use it anyway!)";
+            }
+            document.getElementById('pickup').textContent = pickupLine;
+        }
+    </script>
+</body>
+</html>
